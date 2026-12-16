@@ -1,0 +1,62 @@
+/* Shared portfolio styles — Paul D. McDonald */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink:#0F1923; --ink-mid:#3A4A5C; --ink-light:#52677E;
+  --rule:#D4DCE6; --bg:#F7F9FC; --white:#FFFFFF;
+  --accent:#1B4F8A; --accent-lt:#E8EFF8;
+  --gold:#805E08; --gold-lt:#FBF6E9; --green:#1A6640; --green-lt:#EAF4EE;
+}
+html { scroll-behavior:smooth; }
+body { font-family:Inter,system-ui,sans-serif; font-size:16px; line-height:1.6; color:var(--ink); background:var(--bg); }
+header { background:var(--ink); color:var(--white); padding:3.5rem 2rem 3rem; }
+.header-inner, main, .nav-inner { max-width:860px; margin:0 auto; }
+.eyebrow,.section-label,.badge,.link-card-eyebrow,.award-year,.award-best,footer { font-family:'JetBrains Mono',monospace; }
+.eyebrow { font-size:.72rem; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:#9BB9D6; margin-bottom:1rem; }
+h1,h2,h3,.stat-number { font-family:'DM Serif Display',Georgia,serif; font-weight:400; line-height:1.2; }
+h1 { font-size:clamp(2.4rem,5vw,3.6rem); margin-bottom:.5rem; }
+h1 em { color:#7AABDD; }
+h2 { font-size:1.6rem; margin-bottom:.75rem; }
+h3 { font-size:1.2rem; margin:1.25rem 0 .5rem; }
+p { color:var(--ink-mid); font-size:.95rem; line-height:1.7; margin-bottom:.75rem; max-width:680px; }
+.tagline { font-size:1.05rem; font-weight:300; color:#A8BDD0; margin-top:.75rem; max-width:650px; }
+.header-meta,.contact-row { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem; }
+.badge { font-size:.7rem; padding:.3rem .75rem; border:1px solid #2E4A66; color:#9BB9D6; }
+.sig-rule { height:3px; background:linear-gradient(90deg,var(--accent),#7AABDD 40%,transparent); }
+nav { background:var(--white); border-bottom:1px solid var(--rule); }
+.nav-inner { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; padding:.85rem 2rem; }
+a { color:var(--accent); text-underline-offset:.18em; }
+nav a { font-size:.9rem; font-weight:600; text-decoration:none; }
+nav a[aria-current=page] { text-decoration:underline; }
+a:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+main { padding:0 2rem 4rem; }
+section { padding:2.5rem 0; border-bottom:1px solid var(--rule); }
+section:last-child { border-bottom:0; }
+.section-label { font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-light); margin-bottom:1.25rem; }
+.stats,.link-grid { display:grid; gap:1rem; margin:1.5rem 0; }
+.stats { grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); }
+.link-grid { grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); }
+.stat,.link-card { background:var(--white); border:1px solid var(--rule); padding:1rem 1.25rem; }
+.stat { border-top:3px solid var(--accent); }
+.stat-number { font-size:2rem; color:var(--accent); }
+.stat-label,.link-card-desc { font-size:.8rem; color:var(--ink-light); margin-top:.3rem; line-height:1.4; }
+.highlight { background:var(--accent-lt); border-left:3px solid var(--accent); padding:1rem 1.25rem; margin:1rem 0; font-size:.9rem; }
+.highlight strong { color:var(--accent); }
+.link-card { display:block; text-decoration:none; transition:border-color .15s,box-shadow .15s; }
+.link-card:hover { border-color:var(--accent); box-shadow:0 2px 8px #1b4f8a14; }
+.link-card-eyebrow { font-size:.65rem; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-light); margin-bottom:.3rem; }
+.link-card-title { font-size:.95rem; font-weight:600; line-height:1.35; }
+.award-list,.publication-list { list-style:none; margin-top:.75rem; }
+.award-list li,.publication-list li { padding:.75rem 0; border-bottom:1px solid var(--rule); font-size:.9rem; color:var(--ink-mid); }
+.award-list li { display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem .75rem; }
+.award-list li:last-child,.publication-list li:last-child { border-bottom:0; }
+.award-year,.award-best { font-size:.7rem; padding:.15rem .5rem; white-space:nowrap; }
+.award-year { color:var(--gold); background:var(--gold-lt); }
+.award-best { color:var(--green); background:var(--green-lt); }
+.publication-list a { font-weight:600; }
+.publication-meta { display:block; font-size:.82rem; color:var(--ink-light); margin-top:.25rem; }
+.contact-link { display:inline-flex; align-items:center; font-size:.88rem; font-weight:500; padding:.6rem 1.1rem; border:1.5px solid var(--accent); text-decoration:none; }
+.contact-link:hover { background:var(--accent); color:var(--white); }
+footer { background:var(--ink); color:#A8BDD0; text-align:center; padding:1.5rem 2rem; font-size:.72rem; }
+footer a { color:#A8BDD0; }
+@media(max-width:600px) { header { padding:2.5rem 1.25rem 2rem; } main { padding:0 1.25rem 3rem; } .nav-inner { padding:.85rem 1.25rem; } .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .link-grid { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none!important; } }
